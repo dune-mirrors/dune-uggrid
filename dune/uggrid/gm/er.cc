@@ -22,7 +22,6 @@
 /****************************************************************************/
 
 #undef __DEBUG_ER__
-#undef __PATCH_UG_RULES__
 
 /****************************************************************************/
 /*
@@ -95,14 +94,8 @@ USING_UG_NAMESPACES
 #define MAX_HRID                                        (1<<REFINE_LEN)
 #define MAX_IFID                                        MAX_HRID
 
-#ifdef __PATCH_UG_RULES__
-/* CAUTION: save/load ok but REFINE(e) will not be consistent with rm anymore */
-        #define UGMAXRULE(tag)                  ((MaxRules[tag]>0) ? 1 : 0)       /* include NO_REFINEMENT from ug */
-        #define HAS_NO_RULE(e)                  (REFINE(e)>=UGMAXRULE(TAG(e)))
-#else
         #define UGMAXRULE(tag)                  (MaxRules[tag])
         #define HAS_NO_RULE(e)                  (REFINE(e)==COPY && REFINECLASS(e)==GREEN_CLASS)
-#endif
 
 #define NOTDONE         -1
 
@@ -552,7 +545,7 @@ static HRID GetRuleID
    .   er - er rule
 
     DESCRIPTION:
-        Compare er-rule with existing rm-rule (used in __PATCH_UG_RULES__ mode).
+        Compare er-rule with existing rm-rule
 
     RETURN VALUE:
     INT
