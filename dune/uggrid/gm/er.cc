@@ -1120,7 +1120,7 @@ static INT ExtractRules (MULTIGRID *mg)
         global.nelem_not_inspected[TAG(elem)]++;
         global.nelems_not_inspected++;
         IFDEBUG(gm,ER_DBG_ELEM)
-        int nsons;
+        std::size_t nsons;
         ELEMENT *sons[MAX_SONS];
 
         if (GetSons(elem,sons))
@@ -1793,7 +1793,7 @@ static void CheckMRules (MULTIGRID *mg, INT RefRuleOffset[], MGIO_RR_RULE *mrule
         int tag                         = TAG(elem);
         MGIO_RR_RULE *mr        = mrules + RefRuleOffset[tag] + refi;
         long id                         = ID(elem);
-        int nsons                       = mr->nsons;
+        const std::size_t nsons         = mr->nsons;
         int coe                         = CORNERS_OF_TAG(tag);
         int soe                         = SIDES_OF_TAG(tag);
         NODE *nodes[MAX_REFINED_CORNERS_DIM];
