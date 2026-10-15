@@ -104,8 +104,6 @@ USING_UG_NAMESPACES
         #define HAS_NO_RULE(e)                  (REFINE(e)==COPY && REFINECLASS(e)==GREEN_CLASS)
 #endif
 
-#define BEYOND_UG_RULES(e)                      (REFINE(e)>=UGMAXRULE(TAG(e)))
-
 #define NOTDONE         -1
 
 /* for computing son paths */
@@ -2112,7 +2110,8 @@ INT NS_DIM_PREFIX ResetRefineTagsBeyondRuleManager (MULTIGRID *mg)
   /** \todo (HRR 971211): don't include TOPLEVEL (no elem refined there) */
   for (int l=0; l<=TOPLEVEL(mg); l++)
     for (ELEMENT *elem = PFIRSTELEMENT(GRID_ON_LEVEL(mg, l)); elem != NULL; elem = SUCCE(elem))
-      if (BEYOND_UG_RULES(elem))
+
+      if (REFINE(elem)>=UGMAXRULE(TAG(elem)))
       {
         SETREFINE(elem,COPY);
 #ifdef Debug
