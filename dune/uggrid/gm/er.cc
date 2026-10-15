@@ -263,6 +263,7 @@ static struct {
    doctext_disabled*/
 /****************************************************************************/
 
+#ifdef UG_DIM_3
 static DOUBLE Corner2DCorners (INT n, const SHORT corners[])
 {
   DOUBLE dco = corners[0];
@@ -274,6 +275,7 @@ static DOUBLE Corner2DCorners (INT n, const SHORT corners[])
   }
   return (dco);
 }
+#endif
 
 /****************************************************************************/
 /*doctext_disabled
@@ -329,6 +331,7 @@ static void DCorners2Corners (INT n, DOUBLE dco, SHORT corners[])
    doctext_disabled*/
 /****************************************************************************/
 
+#ifdef UG_DIM_3
 static void FillOrderedSons (const ERULE *er, DOUBLE oco[])
 {
   SHORT corners[MAX_CORNERS_OF_ELEM_DIM];
@@ -344,6 +347,7 @@ static void FillOrderedSons (const ERULE *er, DOUBLE oco[])
   /* sort sons in ascending order coded on a DOUBLE (cf. `Corner2DCorners`) */
   std::sort(oco, oco + ER_NSONS(er));
 }
+#endif
 
 /****************************************************************************/
 /*doctext_disabled
@@ -403,6 +407,7 @@ static INT Hash_Init (int MarkKey)
    doctext_disabled*/
 /****************************************************************************/
 
+#ifdef UG_DIM_3
 static HRID Hash_InsertRule (INT etag, INT key, const ERULE *er, const DOUBLE oco[], HRULE **next_handle)
 {
   size_t size = sizeof(HRULE)                           /* full HRULE				*/
@@ -434,6 +439,7 @@ static HRID Hash_InsertRule (INT etag, INT key, const ERULE *er, const DOUBLE oc
 
   return (id);
 }
+#endif
 
 /****************************************************************************/
 /*doctext_disabled
@@ -457,6 +463,7 @@ static HRID Hash_InsertRule (INT etag, INT key, const ERULE *er, const DOUBLE oc
    doctext_disabled*/
 /****************************************************************************/
 
+#ifdef UG_DIM_3
 static bool SonsAreEqual (INT nsons, const DOUBLE oco[], const HRULE *hr)
 {
   if (nsons!=HR_NSONS(hr))
@@ -469,6 +476,7 @@ static bool SonsAreEqual (INT nsons, const DOUBLE oco[], const HRULE *hr)
   }
   return true;
 }
+#endif
 
 /****************************************************************************/
 /*doctext_disabled
@@ -632,6 +640,7 @@ static INT RuleCompare (int id, const URULE *ur, const ERULE *er)
    doctext_disabled*/
 /****************************************************************************/
 
+#ifdef UG_DIM_3
 static INT ExtractERule (ELEMENT *elem, ERULE *er)
 {
   int nsons = NSONS(elem);
@@ -683,6 +692,7 @@ static INT ExtractERule (ELEMENT *elem, ERULE *er)
 
   return (0);
 }
+#endif
 
 /****************************************************************************/
 /*
