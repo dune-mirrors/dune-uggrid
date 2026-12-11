@@ -52,6 +52,9 @@ USING_UGDIM_NAMESPACE
 /*                                                                          */
 /****************************************************************************/
 
+/** \brief transforms type into bitpattern                              */
+#define BITWISE_TYPE(t) (1<<(t))
+
 #define CW_EDOBJ                (BITWISE_TYPE(EDOBJ) | BITWISE_TYPE(LIOBJ))
 /* take both edges and links in one	        */
 #define CW_GROBJ                BITWISE_TYPE(GROBJ)
