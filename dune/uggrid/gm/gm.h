@@ -187,27 +187,8 @@ enum {MAX_SONS = 30};
 /*                                                                          */
 /****************************************************************************/
 
-/** \brief Number of different data types                                    */
-#define MAXVOBJECTS                                             1
-/** \brief max number of abstract vector types                  */
-#define MAXVECTORS                                              1
-#if (MAXVECTORS<MAXVOBJECTS)
-        #error *** MAXVECTORS must not be smaller than MAXVOBJECTS ***
-#endif
-
 /** \brief transforms type into bitpattern                              */
 #define BITWISE_TYPE(t) (1<<(t))
-
-/* derived sizes for algebra */
-/** \brief max number of diff. matrix types                 */
-#define MAXMATRICES             MAXVECTORS*MAXVECTORS
-/** \brief max number of diff. connections              */
-#define MAXCONNECTIONS  (MAXMATRICES + MAXVECTORS)
-
-/** \todo Please doc me! */
-#define MATRIXTYPE(rt,ct)   ((rt)*MAXVECTORS+(ct))
-/** \todo Please doc me! */
-#define DIAGMATRIXTYPE(rt)  (MAXMATRICES+rt)
 
 /****************************************************************************/
 /*                                                                          */
@@ -1636,15 +1617,6 @@ union object_with_key {
   struct edge edge;
 };
 
-typedef struct
-{
-  UINT VecReserv[MAXVECTORS][MAX_NDOF_MOD_32];
-  UINT MatReserv[MAXCONNECTIONS][MAX_NDOF_MOD_32];
-  /** \todo Is this used anywhere? */
-  UINT VecConsistentStatus[MAXMATRICES][MAX_NDOF_MOD_32];
-  /** \todo Is this used anywhere? */
-  UINT VecCollectStatus[MAXMATRICES][MAX_NDOF_MOD_32];
-} DATA_STATUS;
 
 /** \brief Data type giving access to all objects on a grid level
 
@@ -1683,8 +1655,6 @@ struct grid {
   /** \brief Number of vectors on this grid level */
   INT nVector[NS_DIM_PREFIX MAX_PRIOS];
 
-  DATA_STATUS data_status;          /* memory management for vectors|matrix */
-                                    /* status for consistent and collect    */
   /* pointers */
   union  element *elements[NS_DIM_PREFIX ELEMENT_LISTPARTS];       /* pointer to first element*/
   union  element *lastelement[NS_DIM_PREFIX ELEMENT_LISTPARTS];      /*pointer to last element*/
@@ -1764,10 +1734,6 @@ struct multigrid {
   /** \brief max nb of properties used in elements*/
   INT nProperty;
 
-
-  /** \brief memory management for vectors|matrix
-   * status for consistent and collect */
-  DATA_STATUS data_status;
 
   /* pointers */
   /** \brief pointers to the grids                                */
